@@ -184,7 +184,7 @@ api.post("/leave/requests", getCurrentUser, asyncH(async (req, res) => {
     created_at: new Date().toISOString(),
   };
   await db.collection("leave_requests").insertOne({ ...doc });
-  res.json(doc);
+  res.status(201).json(doc);
 }));
 
 api.post("/leave/requests/:id/decision", getCurrentUser, asyncH(async (req, res) => {
@@ -396,7 +396,8 @@ async function seed() {
   if ((await db.collection("payslips").countDocuments()) === 0) {
     const periods = ["2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02"];
     for (const [uid, base] of [["user-admin-001", 12500], ["user-emp-003", 7800]]) {
-      periods.forEach(async (p, i) => {
+      for (let i = 0; i < periods.length; i++) {
+        const p = periods[i];
         const gross = base + i * 50;
         const tax = Math.round(gross * 0.27 * 100) / 100;
         const benefits = Math.round(gross * 0.05 * 100) / 100;
@@ -407,7 +408,7 @@ async function seed() {
           gross, tax, benefits, pension, net,
           currency: "USD", issued_at: `${p}-28`,
         });
-      });
+      }
     }
   }
 
