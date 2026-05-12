@@ -1,0 +1,1 @@
+{ "name": "@acme/event-bus",  "version": "1.0.0", "private": true, "main": "../../frontend/src/packages/event-bus/index.js",  "description": "Shared pub/sub singleton (workspace:*). Imported by every MFE to communicate without direct dependencies." }

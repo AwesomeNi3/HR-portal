@@ -1,0 +1,21 @@
+{
+  "name": "acme-people-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise HR Portal — Turborepo monorepo with a Next.js Shell App and 4 independently-deployable React MFEs (Employee Directory, Leave Management, Payroll, AI HR Chatbot). Built around Module Federation, an event-bus pub/sub package, and per-MFE CI/CD path filters.",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "backend"
+  ],
+  "scripts": {
+    "dev":   "turbo run dev",
+    "build": "turbo run build",
+    "lint":  "turbo run lint",
+    "test":  "turbo run test"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0"
+  },
+  "packageManager": "yarn@1.22.22"
+}

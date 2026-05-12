@@ -1,0 +1,1 @@
+{ "name": "@acme/ui-kit", "version": "1.0.0", "private": true, "main": "../../frontend/src/packages/ui-kit/Section.jsx", "description": "Shared design-system primitives (Panel, StatCard, PageHeader, Pill). Pin one source of truth for the look-and-feel across MFEs." }

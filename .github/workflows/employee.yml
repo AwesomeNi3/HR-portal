@@ -1,0 +1,17 @@
+name: CI - employee
+on:
+  push:
+    paths:
+      - "apps/employee/**"
+      - "packages/**"
+      - ".github/workflows/employee.yml"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "yarn" }
+      - run: yarn install --frozen-lockfile
+      - run: yarn turbo run build --filter=@acme/employee
+      - run: yarn turbo run test  --filter=@acme/employee

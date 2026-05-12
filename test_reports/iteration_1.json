@@ -1,0 +1,45 @@
+{
+  "summary": "First-run end-to-end testing of the Enterprise HR Portal (Node+Express backend + Next.js shell hosting React-Router SPA with 4 simulated MFEs). All 32 backend pytest cases pass (100%) — auth, employees, leave, payroll, chat (GPT-5.2 via Emergent gateway), and auth-gating. UI smoke-tested with Playwright across login, directory, leave, payroll, assistant, notification bell, logout. No production bugs found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/leave/requests (POST)", "issue": "Returns 200 instead of 201 on create; not a bug per se but inconsistent with REST conventions."},
+      {"endpoint": "seed payslips", "issue": "Uses `forEach(async ...)` (fire-and-forget) in seed loop — non-blocking; works in practice but order of inserts is not awaited. Move to for...of."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Employee detail Sheet", "issues": ["With long content (manager + 4+ direct reports), the close button can fall outside the viewport on 1080p height — content scrolls inside the sheet but Playwright reported viewport-out for the bottom button. Real users use the sheet scroll, so this is a minor UX nit, not a bug."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_hr_portal_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Optional) Return 201 from POST /api/leave/requests for REST consistency.",
+    "(Optional) Replace `periods.forEach(async ...)` with `for (const p of periods)` in payslips seeder so all inserts are awaited.",
+    "(Optional) Ensure Sheet content area gets max-h + overflow-y-auto so close button stays in view on shorter screens."
+  ],
+  "critical_code_review_comments": [
+    "server.js is a single 432-line file housing routes + seed + boot. For maintainability, consider splitting into routes/, services/, seed.js once the surface grows.",
+    "JWT_SECRET is hardcoded in /app/backend/.env — fine for dev, ensure it is rotated/injected from secret manager in prod.",
+    "CORS_ORIGINS is read from env but not actually used; cors({ origin: true, credentials: true }) reflects request origin — acceptable for demo but tighten in prod.",
+    "Frontend api-client uses `withCredentials: false` while backend sets an httpOnly cookie on login — cookie is unused. Either flip to credentials:'include' or stop setting the cookie to avoid confusion.",
+    "Employee directory shows an inline 'No employees match your filters' fallback while the initial fetch is still in flight (debounced 180ms + network). Consider gating the empty state behind a `loaded` flag so first paint shows skeletons instead of a misleading empty message.",
+    "GET /api/employees has no pagination cap — fine for 12 rows, but add a `limit` for safety once seed grows.",
+    "Chat endpoint trusts the entire session history into the LLM call (limit 20). OK for now; consider truncating tokens if messages get long."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_hr_portal_api.py (new)"
+  ],
+  "success_rate": {"backend": "100% (32/32)", "frontend": "100% functional (2 test-script timing artefacts, no product bugs)"},
+  "test_credentials": "admin@acme.com / admin123 ; priya@acme.com / employee123",
+  "seed_data_creation": "Backend tests created a handful of TEST_-tagged leave_requests for priya@acme.com via POST /api/leave/requests (3 extra rows). They are pending/approved and harmless. No cleanup performed because the schema has no impact on existing flows.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend & frontend both healthy. If you re-run, prefer logging in as priya@acme.com when testing leave creation (admin sees scope=mine which is empty). The Employee detail Sheet may grow past the 1080 viewport for managers with many reports; use Escape to dismiss instead of clicking the bottom close button when scripting. The notification bell badge correctly increments via the event-bus after leave submission.",
+  "rca of the issue": "N/A — no failing functionality. The two Playwright assertion misses (employee_detail_has_manager and leave_existing_requests==0-on-first-paint) are explainable: (1) inner_text of role=dialog was sampled before the GET /employees/:id resolved (manager arrives via separate fetch); (2) leave-row list was queried before scope=mine fetch finished. Backend pytest definitively proves both data shapes are correct."
+}

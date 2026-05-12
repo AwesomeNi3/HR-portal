@@ -1,0 +1,20 @@
+{
+  "name": "@acme/leave",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Leave Management MFE. Exposes ./App via Module Federation.",
+  "moduleFederation": {
+    "name": "leave",
+    "filename": "remoteEntry.js",
+    "exposes": { "./App": "./src/App.jsx" },
+    "shared": ["react", "react-dom", "@acme/event-bus", "@acme/ui-kit"]
+  },
+  "scripts": { "dev": "webpack serve", "build": "webpack --mode production" },
+  "dependencies": {
+    "@acme/api-client": "workspace:*",
+    "@acme/event-bus":  "workspace:*",
+    "@acme/ui-kit":     "workspace:*",
+    "react":     "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

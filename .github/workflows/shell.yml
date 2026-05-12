@@ -1,0 +1,16 @@
+name: CI - shell
+on:
+  push:
+    paths:
+      - "apps/shell/**"
+      - "packages/**"
+      - ".github/workflows/shell.yml"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20", cache: "yarn" }
+      - run: yarn install --frozen-lockfile
+      - run: yarn turbo run build --filter=@acme/shell
