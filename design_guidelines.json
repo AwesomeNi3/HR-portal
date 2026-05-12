@@ -1,0 +1,104 @@
+{
+  "theme": "light",
+  "archetype": "1_organic_earthy",
+  "archetype_reasoning": "HR portals deal with people. The 'cold spreadsheet' or 'fintech-bro' look creates anxiety. Warm sand, stone grey, and terracotta accents foster trust, calm, and a human-centric feel while maintaining enterprise clarity.",
+  "colors": {
+    "background": "#F9F8F6",
+    "surface": "#FFFFFF",
+    "surface_hover": "#F2F0EB",
+    "primary": "#D96C4A",
+    "primary_hover": "#C05A3B",
+    "secondary": "#5E7A6B",
+    "text_primary": "#2C2C2A",
+    "text_secondary": "#6B6A65",
+    "border": "#E5E3DB",
+    "error": "#D3524E",
+    "success": "#4A7C59",
+    "warning": "#E89B3F"
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Manrope",
+      "body": "IBM Plex Sans",
+      "mono": "IBM Plex Mono"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl tracking-tight leading-none font-bold text-[#2C2C2A]",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-semibold text-[#2C2C2A]",
+      "h3": "text-xl sm:text-2xl font-semibold text-[#2C2C2A]",
+      "h4": "text-lg sm:text-xl font-medium text-[#2C2C2A]",
+      "body": "text-base leading-relaxed text-[#6B6A65]",
+      "small": "text-sm text-[#6B6A65]",
+      "overline": "text-xs uppercase tracking-[0.2em] font-semibold text-[#5E7A6B]"
+    },
+    "instruction": "Do not default to bold for everything. Use tight tracking for headings >32px. Use font weight to establish hierarchy rather than just size. Never use Inter or generic sans."
+  },
+  "layout_spacing": {
+    "general": "Use generous spacing. Tailwind scale: p-4, p-6, p-8, p-12. Containers with borders MUST have internal padding (p-6 or p-8) to prevent text collision.",
+    "dashboard_grid": "Grid Borders (Technical Look). Expose the skeleton. border-collapse style layout or 1px border on items. Base grid: grid-cols-1 md:grid-cols-3 lg:grid-cols-4. Tight gaps (gap-4 or gap-6).",
+    "corners": "Rounded-lg (8px) for cards, rounded-md (6px) for inner elements (buttons, inputs) to maintain crisp, tactile Neumorphism style without being overly soft."
+  },
+  "surfaces_and_components": {
+    "cards": "Flat solid background (bg-[#FFFFFF]), sharp 1px border (border-[#E5E3DB]), no default shadow. On hover: slight lift (-translate-y-1), subtle ambient shadow (shadow-sm), border darkens slightly.",
+    "buttons": "Primary buttons: bg-[#D96C4A] text-white hover:bg-[#C05A3B] transition-transform active:scale-95. Secondary: bg-[#F2F0EB] text-[#2C2C2A] border border-[#E5E3DB] hover:bg-[#E5E3DB]. MUST explicitly set text color on hover.",
+    "inputs_forms": "Shadcn based. Customization: bg-[#FFFFFF] border-[#E5E3DB] focus:ring-2 focus:ring-[#5E7A6B]/20 focus:border-[#5E7A6B]. Labels: Left-aligned, text-sm, font-medium, text-[#2C2C2A].",
+    "navigation_header": "Glassmorphism for floating/sticky elements if used over images, otherwise Solid Background with a hard bottom border (border-b border-[#E5E3DB]). Must have z-50.",
+    "modal_dialog": "Shadcn Dialog. Backdrop must be bg-black/40 backdrop-blur-sm. Dialog surface: bg-white rounded-xl border border-[#E5E3DB] shadow-2xl p-6.",
+    "chat_panel": "Floating AI Chatbot panel: Bottom-right aligned. When open, 400px width, max-h-[600px] h-[80vh]. Solid white surface, clean 1px border, soft shadow. Message bubbles: User (Terracotta #D96C4A), AI (Warm Sand #F9F8F6 text-[#2C2C2A]).",
+    "data_visualizations": "Use Recharts or Shadcn Charts. Tooltips must be dark #2C2C2A for high contrast. Bars/Lines use primary (#D96C4A) and secondary (#5E7A6B)."
+  },
+  "motion_interactions": {
+    "hover": "All interactive elements need hover states (transition-colors duration-200).",
+    "entrance": "Staggered fade-up for list items/grid items (Framer motion: initial={opacity:0, y:10} animate={opacity:1, y:0} transition={staggerChildren: 0.1}).",
+    "active": "Click/press states scale down active:scale-95.",
+    "accessibility": "Respect prefers-reduced-motion."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "styling": "Stroke width 1.5 for a clean, professional look. Color matches text color (text-[#6B6A65] or text-[#2C2C2A])."
+  },
+  "testing": {
+    "requirements": "All interactive elements MUST include data-testid attribute in kebab-case, role-based. e.g. data-testid='leave-submit-button'"
+  },
+  "micro_frontends_specifics": {
+    "shell_app": "Top navigation bar (Solid white, bottom border). Contains MFE routing links, unified notification bell (Event Bus), user profile dropdown. Must look like a single cohesive app.",
+    "employee_directory": "Bento grid for employee cards or table view. Search bar and filters on top. Employee detail panel (slide-over or modal) with Org Chart view.",
+    "leave_management": "Dashboard: Balance widgets (top), Calendar visualization (main), Approval queue (right sidebar/column). Highlight pending leaves in subtle warning color (#E89B3F/10 bg).",
+    "payroll": "Highly structured table for history. Payslip detail card with 'Tracing Beam' effect for the latest payslip to draw attention. Salary breakdown chart (Recharts pie/bar).",
+    "ai_hr_chatbot": "Conversational UI. Typing indicators. Suggested prompt chips (pill shaped, subtle border). Chat input with 'Enter to send' hint."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1762522926157-bcc04bf0b10a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3ODU2NzYxMHww&ixlib=rb-4.1.0&q=85",
+        "description": "Professional headshot for sample employee profile / current user avatar",
+        "category": "avatar"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1655249481446-25d575f1c054?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDB8fHx8MTc3ODU2NzYxMHww&ixlib=rb-4.1.0&q=85",
+        "description": "Professional headshot for employee directory list",
+        "category": "avatar"
+      },
+      {
+        "url": "https://images.pexels.com/photos/14589344/pexels-photo-14589344.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Professional headshot for employee directory list",
+        "category": "avatar"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1711034724148-804e4fdf576f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w8NjAzMzJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMGJhY2tncm91bmQlMjB3YXJtfGVufDB8fHx8MTc3ODU2NzYxOHww&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract geometric white cubes background for Shell App login screen / auth background",
+        "category": "background"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette. Do not invent new hex codes or use Tailwind default blue/indigo.",
+    "Do NOT use 'Inter' for headings. Use Manrope for headings and IBM Plex Sans for body text.",
+    "All MFEs must share the same CSS variables defined in this palette for a cohesive design system.",
+    "In Leave Management, use Calendar component from Shadcn.",
+    "In Payroll, ensure tables are dense but readable. Use Recharts for salary breakdown.",
+    "The AI HR Chatbot must feel integrated (floating panel), not like a completely separate chaotic window.",
+    "Apply `data-testid` to all buttons, links, and forms.",
+    "Do not use generic bootstrap styling. Stick to crisp 1px borders, flat colors, and generous padding."
+  ]
+}
